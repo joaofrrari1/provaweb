@@ -11,7 +11,6 @@ import java.util.Optional;
 @Repository
 public interface ChamadoRepository extends JpaRepository<Chamado, Long> {
 
-    /** Carrega a categoria junto (evita o problema N+1 na listagem). */
     @Override
     @EntityGraph(attributePaths = "categoria")
     List<Chamado> findAll();

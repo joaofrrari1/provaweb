@@ -25,7 +25,6 @@ public class CategoriaController {
         this.categoriaService = categoriaService;
     }
 
-    /** POST /categorias -> 201 Created + header Location */
     @PostMapping
     public ResponseEntity<CategoriaResponseDTO> cadastrar(@RequestBody @Valid CategoriaRequestDTO dto) {
         CategoriaResponseDTO criada = categoriaService.cadastrar(dto);
@@ -34,7 +33,6 @@ public class CategoriaController {
         return ResponseEntity.created(location).body(criada);
     }
 
-    /** GET /categorias -> 200 OK (lista vazia se não houver categorias) */
     @GetMapping
     public ResponseEntity<List<CategoriaResponseDTO>> listar() {
         return ResponseEntity.ok(categoriaService.listar());

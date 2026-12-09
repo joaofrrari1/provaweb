@@ -32,7 +32,6 @@ public class CategoriaService {
                 .toList();
     }
 
-    /** Usado por outros serviços: garante que a categoria existe ou lança 404. */
     @Transactional(readOnly = true)
     public Categoria buscarEntidade(Long id) {
         return categoriaRepository.findById(id)

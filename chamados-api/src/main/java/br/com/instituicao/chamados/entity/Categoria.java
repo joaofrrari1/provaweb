@@ -26,7 +26,6 @@ public class Categoria {
     private String descricao;
 
     /**
-     * Lado inverso do relacionamento 1:N. A chave estrangeira fica na tabela "chamados".
      */
     @OneToMany(mappedBy = "categoria")
     private List<Chamado> chamados = new ArrayList<>();

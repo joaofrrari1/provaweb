@@ -7,7 +7,6 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 import jakarta.validation.constraints.Size;
 
-/** Dados recebidos na atualização de um chamado. Id e data de abertura não são alteráveis. */
 public record ChamadoUpdateDTO(
 
         @NotBlank(message = "O título é obrigatório")

@@ -42,9 +42,7 @@ public class Chamado {
     @Column(name = "data_abertura", nullable = false, updatable = false)
     private LocalDateTime dataAbertura;
 
-    /**
-     * Lado dono do relacionamento N:1. Gera a coluna categoria_id (FK) na tabela "chamados".
-     */
+    
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "categoria_id", nullable = false)
     private Categoria categoria;

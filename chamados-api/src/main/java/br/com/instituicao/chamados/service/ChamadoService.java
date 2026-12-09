@@ -37,7 +37,6 @@ public class ChamadoService {
         chamado.setPrioridade(dto.prioridade());
         chamado.setCategoria(categoria);
 
-        // Regras de negócio: status inicial e data de abertura definidos pela aplicação
         chamado.setStatus(StatusChamado.ABERTO);
         chamado.setDataAbertura(LocalDateTime.now().truncatedTo(ChronoUnit.SECONDS));
 
@@ -61,7 +60,6 @@ public class ChamadoService {
         Chamado chamado = buscarEntidade(id);
         Categoria categoria = categoriaService.buscarEntidade(dto.categoriaId());
 
-        // Id e data de abertura NÃO são alterados (preservados)
         chamado.setTitulo(dto.titulo().trim());
         chamado.setDescricao(dto.descricao());
         chamado.setLocal(dto.local().trim());

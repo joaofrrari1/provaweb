@@ -29,7 +29,6 @@ public class ChamadoController {
         this.chamadoService = chamadoService;
     }
 
-    /** POST /chamados -> 201 Created | 400 dados inválidos | 404 categoria inexistente */
     @PostMapping
     public ResponseEntity<ChamadoResponseDTO> cadastrar(@RequestBody @Valid ChamadoRequestDTO dto) {
         ChamadoResponseDTO criado = chamadoService.cadastrar(dto);
@@ -38,26 +37,22 @@ public class ChamadoController {
         return ResponseEntity.created(location).body(criado);
     }
 
-    /** GET /chamados -> 200 OK (lista vazia se não houver chamados) */
     @GetMapping
     public ResponseEntity<List<ChamadoResponseDTO>> listar() {
         return ResponseEntity.ok(chamadoService.listar());
     }
 
-    /** GET /chamados/{id} -> 200 OK | 404 Not Found */
     @GetMapping("/{id}")
     public ResponseEntity<ChamadoResponseDTO> buscarPorId(@PathVariable Long id) {
         return ResponseEntity.ok(chamadoService.buscarPorId(id));
     }
 
-    /** PUT /chamados/{id} -> 200 OK | 400 dados inválidos | 404 chamado ou categoria inexistente */
     @PutMapping("/{id}")
     public ResponseEntity<ChamadoResponseDTO> atualizar(@PathVariable Long id,
                                                         @RequestBody @Valid ChamadoUpdateDTO dto) {
         return ResponseEntity.ok(chamadoService.atualizar(id, dto));
     }
 
-    /** DELETE /chamados/{id} -> 204 No Content | 404 Not Found */
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> excluir(@PathVariable Long id) {
         chamadoService.excluir(id);

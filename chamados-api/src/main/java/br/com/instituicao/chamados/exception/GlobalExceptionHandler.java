@@ -18,10 +18,6 @@ import java.time.LocalDateTime;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
-/**
- * Converte as situações previstas (recurso inexistente, dados inválidos etc.)
- * em respostas HTTP adequadas, evitando erros 500.
- */
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 

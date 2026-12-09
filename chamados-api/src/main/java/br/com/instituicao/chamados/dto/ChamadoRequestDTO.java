@@ -6,7 +6,6 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 import jakarta.validation.constraints.Size;
 
-/** Dados recebidos no cadastro de um chamado. Status e data de abertura são definidos pela aplicação. */
 public record ChamadoRequestDTO(
 
         @NotBlank(message = "O título é obrigatório")
